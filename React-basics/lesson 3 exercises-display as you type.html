@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>lesson 3 exercises.html
+  <head>
+    <title>lesson 3: exercises: display as you type</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+  
+
+ function App() {
+        const [inputText, setInputText] = React.useState(''); //1-uploader
+
+        function saveInputText(event) {
+          setInputText(event.target.value);           //2- save info from input
+        }
+
+        function Reset () {
+          setInputText ('');
+        }
+        function Example () {
+          setInputText ('capy pequeño');
+        }
+      
+        return (
+          <> 
+            <input
+              onChange={saveInputText}              //3- send info to promp
+              placeholder="Type a name here"
+            />
+            <button
+            onClick = {Reset} >Reset</button>
+            <button
+            onClick = {Example} >Example</button>
+ 
+            <p>Hello {inputText}</p>     
+          </>
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

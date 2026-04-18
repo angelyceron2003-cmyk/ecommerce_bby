@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>lesson 4 exercises.html
+  <head>
+    <title>lesson 4: exercises: counter CSS</title>
+    <style>
+      .body {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .Button {
+        background-color: rgb(25,135,84);
+        padding: 10px 15px;
+        color: white;
+        border: none;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        height: 100vh;
+        background-color: rgb(200, 200, 200);
+        align-items: center;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+  
+function Button ({counter, setCounter}){
+
+  const handleClick = () => {
+   setCounter(counter + 1);
+  }
+
+ return(
+  <>
+  <button onClick = {handleClick} 
+          className = 'Button'>
+          clicked {counter} times</button>
+  </>
+ )
+}
+
+function Reset ( {counter, setCounter} ){
+  
+  const resetButton = () => {
+      setCounter(0);
+  }
+
+  return(
+    <>
+    <button onClick = {resetButton}
+            className = 'Button' >
+            Reset </button>
+    </>
+  )
+}
+
+ function App() {
+  const [counter, setCounter] = React.useState (0);
+  const buttonRef = React.useRef ();
+
+  function AutoClick () {
+          setInterval(() => {
+            setCounter(prev => prev + 1);
+          }, 1000);
+        }
+           
+        return (
+          <div className= 'container'>
+            <Button
+            counter = {counter}
+            setCounter = {setCounter}/>  
+
+           <Reset
+           counter = {counter}
+           setCounter = {setCounter} />   
+           
+           <button onClick = {AutoClick}
+           className= 'Button'> 
+            AutoClick </button>
+          </div>
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

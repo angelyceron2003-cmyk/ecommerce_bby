@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>lesson 4 exercises.html
+  <head>
+    <title>lesson 4: exercises- Input CSS</title>
+    <style>
+        .LoginInput{
+          padding: 10px;
+          border-radius: 5px;
+          border-width: 1px;
+
+          margin-bottom: 12px;
+
+        }
+        .LoginButton{
+          padding: 12px 15px;
+          border-radius: 10px;
+          border: none;
+          color: white;
+          background-color: rgb(0,123,255);
+
+          margin-right: 10px;
+        }
+        .ShowPassword{
+          padding: 12px 15px;
+          border-radius: 10px;
+          border: none;
+          color: rgb(112, 84, 84);
+          background-color: rgb(218, 208, 208);
+
+          margin-left: 10px;
+        }
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+function LoginForm () {
+  const [showPassword, setShowPassword]= React.useState(true);
+  
+  const toggle = () => setShowPassword(!showPassword);
+  
+return (
+<div> 
+  <div>
+  <input
+     type = 'text'
+     placeholder = 'Email'
+     className = 'LoginInput' > 
+  </input>
+</div>
+
+<div>    
+  <input
+    type = {showPassword ? 'password' : 'text'} 
+    placeholder = 'Password' 
+    className = 'LoginInput'>
+  </input>
+
+  <button 
+  onClick = {toggle}
+  className = 'ShowPassword'> 
+  {showPassword ? 'Show' : 'Hide'} </button> 
+</div>
+<>
+
+</>
+
+<>
+  <button
+    className = 'LoginButton' > Login 
+  </button>
+  <button
+    className = 'LoginButton' > Sign Up 
+  </button>
+</>
+</div>
+    );
+}
+
+function App (){
+  
+
+     return(
+      <div> 
+       <LoginForm/>
+      </div>
+     );    
+    }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

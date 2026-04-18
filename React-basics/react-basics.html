@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+   
+
+        const button= <button>hellooooo</button>
+        const paragraph = <p>paragraph of text </p>
+
+
+     var socks = 10;
+     var shirts = 8;
+
+    const ProductCost = socks + (2*shirts);
+    console.log("the total cost is: $" + ProductCost);
+
+    const shippingCost = 5;
+    const totalCost= shippingCost + ProductCost;
+
+
+        const div= ( 
+         <div>
+            <button>hellooooo</button>
+            <p>paragraph of text </p>
+            <h1> exercises lesson 1: </h1>
+            <button> good job!</button> 
+            <p> my name is angely</p>
+            <h2> Cotton Socks</h2>
+            <h2> Price: 10$</h2>
+            <button> Add to Cart</button>
+            <p> Producte cost: $ {ProductCost}</p> 
+            <p>Shipping Cost: $ {shippingCost}</p>
+            <p> Total Cost: $ {totalCost}</p>
+            <button> place your order </button>
+            <p>Today is {dayjs().format('MMM D')}</p>
+         </div>
+        )
+
+     const exercises= <h1> exercises lesson 1: </h1>
+     const button2= <button> good job!</button>   
+     const text= <p> my name is angely</p>
+     const cottonsocks = <h2> Cotton Socks</h2>
+     const price= <h2> Price: 10$</h2>
+     const addToCart= <button> Add to Cart</button>
+
+     console.log(dayjs().format('MMM D'));
+
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>lesson 3 exercises.html
+  <head>
+    <title>lesson 3: exercises</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+   
+   function Button ({count , setcount}) {
+    
+     function Handleclick (){
+      setcount(count + 1);
+     }
+     return ( 
+      <button onClick = {Handleclick}>clicked {count} times </button>
+    )
+    }
+    
+   
+
+
+ function App (){
+   const [count , setcount] = React.useState (0);
+
+     function Resetcounter () {
+      setcount(0);
+    }
+     return(
+      <>
+        <Button 
+        count = {count}
+        setcount = {setcount}  />
+        <Button
+        count = {count}
+        setcount = {setcount}/>
+
+        <button onClick ={Resetcounter} >Reset</button>
+      </>
+      );    
+    }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

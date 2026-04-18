@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>lesson 4 exercises.html
+  <head>
+    <title>lesson 4: exercises- Button</title>
+    <style>
+        .ButtonOn {
+            padding: 15px 20px;
+            border-radius: 10px;
+            background-color: rgb(25,135,84);
+            color: white;
+            border: none;
+            cursor: pointer;
+
+        }
+        .ButtonOff {
+            padding: 15px 20px;
+            border-radius: 10px;
+            background-color: rgb(220,53,69);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> 
+    
+    <script src= "https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+
+function App (){
+    const [isButton, setIsButton] = React.useState(true);
+
+    const toggle = () => setIsButton(!isButton);
+
+     return(
+      <div> 
+
+        <button 
+        onClick = {toggle}  
+        className= {isButton ? 'ButtonOn' : 'ButtonOff'}
+        > {isButton ? 'ON' : 'OFF'}
+        </button>
+      </div>
+     );    
+    }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
